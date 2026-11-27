@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111313">
+    <title>Trace — Webcam Drawing Studio</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Trace home">trace<span class="brand-period">.</span></a>
+        <div class="camera-state" id="camera-state"><span class="state-dot"></span><span id="camera-state-text">CAMERA OFF</span></div>
+      </header>
+
+      <section class="workspace" aria-label="Webcam drawing studio">
+        <div class="toolbar">
+          <button type="button" class="button button-camera" id="camera-button">
+            <span id="camera-button-text">Start camera</span>
+          </button>
+          <button type="button" class="button button-flip" id="flip-horizontal" aria-label="Flip camera horizontally" aria-pressed="false">Flip horizontal</button>
+          <button type="button" class="button button-flip" id="flip-vertical" aria-label="Flip camera vertically" aria-pressed="false">Flip vertical</button>
+          <label class="button button-upload" for="image-upload">
+            <span>Add image</span>
+            <input id="image-upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+          </label>
+          <button type="button" class="button button-reset" id="reset-button" disabled>Remove image</button>
+          <label class="camera-zoom-control" for="camera-zoom-slider">
+            <span>Camera zoom</span>
+            <output id="camera-zoom-value" for="camera-zoom-slider">100%</output>
+            <input id="camera-zoom-slider" type="range" min="100" max="300" step="10" value="100">
+          </label>
+          <p class="error-message" id="error-message" role="alert" hidden></p>
+        </div>
+
+        <div class="canvas-frame">
+          <div class="canvas" id="canvas">
+            <video id="webcam" autoplay muted playsinline aria-label="Live webcam preview"></video>
+            <div class="camera-placeholder" id="camera-placeholder">
+              <span class="placeholder-title">Camera is off</span>
+              <span class="placeholder-copy">Press Start camera when you are ready</span>
+            </div>
+            <img id="reference-image" class="reference-image" alt="Draggable reference image" hidden draggable="false">
+          </div>
+        </div>
+
+        <section class="image-controls" id="image-controls" aria-label="Reference image settings" hidden>
+          <label class="slider-control" for="opacity-slider">
+            <span class="slider-label"><span>Opacity</span><output id="opacity-value" for="opacity-slider">70%</output></span>
+            <input id="opacity-slider" type="range" min="10" max="100" value="70">
+          </label>
+          <label class="slider-control" for="size-slider">
+            <span class="slider-label"><span>Size</span><output id="size-value" for="size-slider">60%</output></span>
+            <input id="size-slider" type="range" min="10" max="150" value="60">
+          </label>
+          <label class="slider-control" for="rotation-slider">
+            <span class="slider-label"><span>Rotation</span><output id="rotation-value" for="rotation-slider">0°</output></span>
+            <input id="rotation-slider" type="range" min="-180" max="180" value="0">
+          </label>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
